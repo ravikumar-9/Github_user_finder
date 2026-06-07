@@ -1,0 +1,38 @@
+import Link from "next/link";
+import { GithubSearchUser } from "@/types/github";
+
+interface Props {
+  users: GithubSearchUser[];
+}
+
+const SearchDropdown = ({ users }: Props) => {
+  return (
+    <div className="absolute z-50 mt-3 w-full overflow-hidden rounded-2xl border bg-background shadow-xl">
+      {users.map((user) => (
+        <Link
+          href={`/user/${user.login}`}
+          key={user.id}
+          className="flex items-center gap-4 border-b p-4 transition-colors hover:bg-muted last:border-none"
+        >
+          <img
+            src={user.avatar_url}
+            alt={user.login}
+            className="h-12 w-12 rounded-full"
+          />
+
+          <div className="flex flex-col">
+            <span className="font-semibold">
+              {user.login}
+            </span>
+
+            <span className="text-sm text-muted-foreground">
+              View GitHub Profile
+            </span>
+          </div>
+        </Link>
+      ))}
+    </div>
+  );
+};
+
+export default SearchDropdown;
