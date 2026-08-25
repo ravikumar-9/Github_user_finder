@@ -7,7 +7,7 @@ interface Props {
 
 const SearchDropdown = ({ users }: Props) => {
   return (
-    <div className="absolute z-50 mt-3 w-full overflow-hidden rounded-2xl border bg-background shadow-xl">
+    <div className="absolute z-50 mt-3 max-h-100 w-full overflow-y-auto overscroll-contain rounded-2xl border bg-background shadow-xl">
       {users.map((user) => (
         <Link
           href={`/user/${user.login}`}
@@ -17,13 +17,11 @@ const SearchDropdown = ({ users }: Props) => {
           <img
             src={user.avatar_url}
             alt={user.login}
-            className="h-12 w-12 rounded-full"
+            className="h-12 w-12 shrink-0 rounded-full"
           />
 
-          <div className="flex flex-col">
-            <span className="font-semibold">
-              {user.login}
-            </span>
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate font-semibold">{user.login}</span>
 
             <span className="text-sm text-muted-foreground">
               View GitHub Profile

@@ -25,7 +25,7 @@ const HomePage = () => {
         {/* Hero */}
         <div className="space-y-4 text-center">
           <h1 className="text-5xl font-bold tracking-tight">
-            GitHub Dashboard
+            GitHub Finder
           </h1>
 
           <p className="max-w-2xl text-lg text-muted-foreground">
